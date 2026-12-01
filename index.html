@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#151617" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="preload" as="image" href="%BASE_URL%images/hero-villa-sm.webp" media="(max-width: 767px)" />
+    <link rel="preload" as="image" href="%BASE_URL%images/hero-villa.webp" media="(min-width: 768px)" />
+    <script>document.documentElement.classList.add('js')</script>
+    <!--seo-head-->
+    <title>Impresa edile</title>
+  </head>
+  <body>
+    <!-- Modulo statico per Netlify Forms: serve solo a far riconoscere i campi del form a più step. -->
+    <form name="preventivo" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" /><input name="intervento" /><input name="immobile" /><input name="superficie" />
+      <input name="comune" /><input name="tempistica" /><input name="nome" /><input name="telefono" />
+      <input name="email" /><textarea name="messaggio"></textarea><input name="contatto_preferito" /><input name="privacy" />
+    </form>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
