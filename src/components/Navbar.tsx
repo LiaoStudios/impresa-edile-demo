@@ -138,19 +138,19 @@ export function Navbar() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <nav className="shell flex-1 overflow-y-auto pb-6 pt-4" aria-label="Menu mobile">
+            <nav className="shell flex-1 overflow-y-auto pb-6 pt-4 text-center" aria-label="Menu mobile">
               <p className="eyebrow text-stone/40">Servizi</p>
               <ul className="mt-3 divide-y divide-white/5">
                 {services.map((s, i) => (
                   <motion.li key={s.slug} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}>
-                    <Link to={`/servizi/${s.slug}`} className="flex items-center gap-3 py-3.5 text-[17px] font-medium text-stone">
+                    <Link to={`/servizi/${s.slug}`} className="flex items-center justify-center gap-3 py-3.5 text-[17px] font-medium text-stone">
                       <ServiceGlyph icon={s.icon} className="h-5 w-5 text-cotto-soft" />
                       {s.name}
                     </Link>
                   </motion.li>
                 ))}
               </ul>
-              <div className="mt-8 flex flex-col gap-1">
+              <div className="mt-8 flex flex-col items-center gap-1 border-t border-white/5 pt-6">
                 {[{ to: '/', label: 'Home' }, ...links.slice(0, 2)].map((l) => (
                   <Link key={l.to} to={l.to} className="py-2 font-display text-3xl font-bold uppercase text-stone [font-stretch:80%]">
                     {l.label}

@@ -26,9 +26,9 @@ export function About() {
       />
       <PageHero image="tecnici" eyebrow="Chi siamo" title={<>Un&rsquo;impresa di famiglia, <br className="hidden md:block" />da {years} anni a Bologna.</>} crumbs={crumbs} />
 
-      <section className="bg-stone py-24 md:py-32">
-        <div className="shell grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
-          <Reveal>
+      <section className="bg-stone py-16 md:py-32">
+        <div className="shell grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-24">
+          <Reveal className="text-center md:text-left">
             <p className="eyebrow text-cotto">La nostra storia</p>
             <h2 className="h2 mt-5">Dal primo cantiere a oggi, lo stesso modo di lavorare.</h2>
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-soft">
@@ -47,10 +47,10 @@ export function About() {
         </div>
       </section>
 
-      <section className="bg-graphite py-20 md:py-24">
+      <section className="bg-graphite py-14 md:py-24">
         <div className="shell grid grid-cols-2 gap-y-10 lg:grid-cols-4">
           {company.stats.map((s) => (
-            <div key={s.label} className="border-l border-white/10 pl-5 md:pl-7">
+            <div key={s.label} className="border-white/10 text-center even:border-l lg:border-l lg:pl-7 lg:text-left">
               <p className="font-display text-5xl font-bold text-stone [font-stretch:78%] md:text-7xl"><CountUp to={s.value} suffix={s.suffix} /></p>
               <p className="mt-2 text-sm text-stone/55 md:text-base">{s.label}</p>
             </div>
@@ -58,14 +58,14 @@ export function About() {
         </div>
       </section>
 
-      <section className="bg-white py-24 md:py-32">
+      <section className="bg-white py-16 md:py-32">
         <div className="shell">
           <SectionHead eyebrow="I nostri valori" title="Quello su cui non scendiamo a compromessi." />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
             {values.map(({ I, t, d }, i) => (
-              <Reveal key={t} delay={i * 80} className="rounded-[24px] bg-stone p-8">
-                <I className="h-8 w-8 text-cotto" strokeWidth={1.5} />
-                <h3 className="mt-8 text-xl font-semibold">{t}</h3>
+              <Reveal key={t} delay={i * 80} className="rounded-[24px] bg-stone p-7 text-center md:p-8 md:text-left">
+                <I className="mx-auto h-8 w-8 text-cotto md:mx-0" strokeWidth={1.5} />
+                <h3 className="mt-6 text-xl font-semibold md:mt-8">{t}</h3>
                 <p className="mt-2 leading-relaxed text-ink-soft">{d}</p>
               </Reveal>
             ))}

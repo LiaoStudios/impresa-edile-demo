@@ -129,11 +129,11 @@ export function QuoteForm({ preset, compact }: { preset?: string; compact?: bool
 
   if (status === 'ok') {
     return (
-      <div className="rounded-[28px] bg-white p-8 shadow-card md:p-12">
-        <CheckCircle2 className="h-12 w-12 text-cotto" strokeWidth={1.5} />
+      <div className="rounded-[28px] bg-white p-7 text-center shadow-card md:p-12 md:text-left">
+        <CheckCircle2 className="mx-auto h-12 w-12 text-cotto md:mx-0" strokeWidth={1.5} />
         <h3 className="mt-6 font-display text-3xl font-bold uppercase leading-none [font-stretch:80%]">Richiesta ricevuta, grazie {d.nome.split(' ')[0]}!</h3>
-        <p className="mt-4 max-w-md text-ink-soft">Ecco cosa succede adesso:</p>
-        <ol className="mt-6 space-y-4">
+        <p className="mx-auto mt-4 max-w-md text-ink-soft md:mx-0">Ecco cosa succede adesso:</p>
+        <ol className="mt-6 space-y-4 text-left">
           {['Entro 1 giorno lavorativo ti contattiamo per capire meglio il lavoro.', 'Fissiamo il sopralluogo gratuito quando ti è comodo.', 'Entro 48 ore dal sopralluogo ricevi il preventivo dettagliato.'].map((t, i) => (
             <li key={t} className="flex gap-4">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-stone-deep text-xs font-bold">{i + 1}</span>
@@ -161,7 +161,7 @@ export function QuoteForm({ preset, compact }: { preset?: string; compact?: bool
       </p>
 
       {/* Avanzamento */}
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col items-center gap-1.5 md:flex-row md:justify-between md:gap-4">
         <p className="eyebrow text-ink-mute">
           Passo {step + 1} di 3
         </p>
@@ -174,7 +174,7 @@ export function QuoteForm({ preset, compact }: { preset?: string; compact?: bool
           <span key={i} className={`h-1 rounded-full transition-colors duration-500 ${i <= step ? 'bg-cotto' : 'bg-stone-deep'}`} />
         ))}
       </div>
-      <h3 className="mt-7 font-display text-[28px] font-bold uppercase leading-none tracking-tight [font-stretch:80%] md:text-4xl">{STEP_TITLES[step]}</h3>
+      <h3 className="mt-6 text-center font-display text-[28px] font-bold uppercase leading-none tracking-tight [font-stretch:80%] md:mt-7 md:text-left md:text-4xl">{STEP_TITLES[step]}</h3>
 
       <div className="relative mt-7">
         <AnimatePresence mode="wait" custom={dir} initial={false}>
@@ -217,19 +217,19 @@ export function QuoteForm({ preset, compact }: { preset?: string; compact?: bool
               <div className="space-y-7">
                 <fieldset>
                   <legend className="field-label">Tipo di immobile</legend>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap justify-center gap-2 md:justify-start">
                     {IMMOBILI.map((v) => <Chip key={v} active={d.immobile === v} onClick={() => set('immobile', v)}>{v}</Chip>)}
                   </div>
                 </fieldset>
                 <fieldset>
                   <legend className="field-label">Superficie indicativa</legend>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap justify-center gap-2 md:justify-start">
                     {SUPERFICI.map((v) => <Chip key={v} active={d.superficie === v} onClick={() => set('superficie', v)}>{v}</Chip>)}
                   </div>
                 </fieldset>
                 <fieldset>
                   <legend className="field-label">Quando vorresti iniziare?</legend>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap justify-center gap-2 md:justify-start">
                     {TEMPI.map((v) => <Chip key={v} active={d.tempistica === v} onClick={() => set('tempistica', v)}>{v}</Chip>)}
                   </div>
                 </fieldset>
@@ -272,7 +272,7 @@ export function QuoteForm({ preset, compact }: { preset?: string; compact?: bool
                 </label>
                 <fieldset className="sm:col-span-2">
                   <legend className="field-label">Preferisci essere contattato via</legend>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap justify-center gap-2 md:justify-start">
                     {CANALI.map((v) => <Chip key={v} active={d.contatto_preferito === v} onClick={() => set('contatto_preferito', v)}>{v}</Chip>)}
                   </div>
                 </fieldset>
@@ -292,7 +292,7 @@ export function QuoteForm({ preset, compact }: { preset?: string; compact?: bool
       </div>
 
       {status === 'error' && (
-        <div className="mt-6 rounded-2xl border border-cotto/30 bg-cotto/5 p-4 text-sm">
+        <div className="mt-6 rounded-2xl border border-cotto/30 bg-cotto/5 p-4 text-center text-sm md:text-left">
           <p className="font-semibold">Non siamo riusciti a inviare la richiesta.</p>
           <p className="mt-1 text-ink-soft">Mandaci lo stesso riepilogo su WhatsApp con un tocco, oppure chiamaci al {company.phone}.</p>
           <a href={waLink} target="_blank" rel="noopener" className="btn-dark mt-4 !bg-[#1FA855]">

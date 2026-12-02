@@ -21,14 +21,14 @@ export function PageHero({
   children?: ReactNode
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-graphite pb-16 pt-32 md:pb-24 md:pt-44">
+    <section className="relative isolate overflow-hidden bg-graphite pb-14 pt-28 md:pb-24 md:pt-44">
       <div className="hero-zoom absolute inset-0 -z-20">
         <Img k={image} eager sizes="100vw" />
       </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-graphite via-graphite/75 to-graphite/40" />
-      <div className="shell">
-        <nav aria-label="Percorso" className="mb-8">
-          <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-stone/60">
+      <div className="shell text-center md:text-left">
+        <nav aria-label="Percorso" className="mb-6 md:mb-8">
+          <ol className="flex flex-wrap items-center justify-center gap-1.5 text-xs md:justify-start font-medium text-stone/60">
             {crumbs.map((c, i) => (
               <li key={c.path} className="flex items-center gap-1.5">
                 {i > 0 && <ChevronRight className="h-3 w-3" />}
@@ -42,8 +42,8 @@ export function PageHero({
           </ol>
         </nav>
         <p className="eyebrow fade-up text-cotto-soft">{eyebrow}</p>
-        <h1 className="h1 fade-up mt-5 max-w-5xl text-stone [animation-delay:80ms]">{title}</h1>
-        {text && <p className="fade-up mt-6 max-w-2xl text-lg leading-relaxed text-stone/75 [animation-delay:160ms] md:text-xl">{text}</p>}
+        <h1 className="h1 fade-up mx-auto mt-5 max-w-5xl md:mx-0 text-stone [animation-delay:80ms]">{title}</h1>
+        {text && <p className="fade-up mx-auto mt-6 max-w-2xl text-lg md:mx-0 leading-relaxed text-stone/75 [animation-delay:160ms] md:text-xl">{text}</p>}
         {children && <div className="fade-up [animation-delay:240ms]">{children}</div>}
       </div>
     </section>

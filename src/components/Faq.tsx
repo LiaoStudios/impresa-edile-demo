@@ -15,9 +15,9 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-semibold md:text-xl"
+                className="flex w-full items-center justify-between gap-4 py-5 text-center text-lg font-semibold md:gap-6 md:py-6 md:text-left md:text-xl"
               >
-                {f.q}
+                <span className="flex-1">{f.q}</span>
                 <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-all duration-300 ${isOpen ? 'rotate-45 border-cotto bg-cotto text-white' : 'border-stone-line'}`}>
                   <Plus className="h-4 w-4" />
                 </span>
@@ -25,7 +25,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
             </h3>
             <div className={`grid transition-[grid-template-rows] duration-500 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
               <div className="overflow-hidden">
-                <p className="max-w-3xl pb-7 leading-relaxed text-ink-soft">{f.a}</p>
+                <p className="max-w-3xl pb-6 text-center leading-relaxed text-ink-soft md:pb-7 md:text-left">{f.a}</p>
               </div>
             </div>
           </div>

@@ -5,8 +5,8 @@ export function Privacy() {
   return (
     <>
       <Seo title="Privacy e cookie" description={`Informativa privacy e cookie di ${company.legalName}.`} path="/privacy" noindex />
-      <section className="bg-graphite pb-14 pt-32 md:pt-40">
-        <div className="shell"><h1 className="h1 text-stone">Privacy e cookie</h1></div>
+      <section className="bg-graphite pb-12 pt-28 md:pb-14 md:pt-40">
+        <div className="shell text-center md:text-left"><h1 className="h1 text-stone">Privacy e cookie</h1></div>
       </section>
       <section className="bg-stone py-16 md:py-24">
         <div className="shell max-w-3xl space-y-6 text-[17px] leading-relaxed text-ink-soft">

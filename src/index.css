@@ -34,12 +34,13 @@
   .h1 {
     @apply font-display font-extrabold uppercase;
     font-stretch: 76%;
-    font-size: clamp(2.9rem, 9.2vw, 7.4rem);
-    line-height: 0.9;
+    font-size: clamp(2.3rem, 9.2vw, 7.4rem);
+    line-height: 0.92;
     letter-spacing: -0.015em;
+    overflow-wrap: break-word;
   }
   .h1-hero {
-    font-size: clamp(2.9rem, 6.2vw, 5.6rem);
+    font-size: clamp(2.7rem, 6.2vw, 5.6rem);
   }
   .h2 {
     @apply font-display font-bold uppercase;
@@ -64,7 +65,7 @@
     @apply rounded-full px-4 py-2 text-[15px] font-medium text-stone/75 transition-colors hover:text-stone;
   }
   .field-label {
-    @apply text-sm font-semibold text-ink;
+    @apply block w-full text-center text-sm font-semibold text-ink md:text-left;
   }
   .field {
     @apply block w-full rounded-2xl border border-stone-line bg-stone/50 px-4 py-3.5 text-base text-ink outline-none transition-all placeholder:text-ink-mute/70 focus:border-cotto focus:bg-white focus:ring-4 focus:ring-cotto/10;

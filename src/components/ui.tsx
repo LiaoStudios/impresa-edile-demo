@@ -120,7 +120,7 @@ export function SectionHead({
   action?: ReactNode
 }) {
   return (
-    <div className={`flex flex-col gap-6 ${align === 'center' ? 'items-center text-center' : 'md:flex-row md:items-end md:justify-between'}`}>
+    <div className={`flex flex-col gap-6 ${align === 'center' ? 'items-center text-center' : 'items-center text-center md:flex-row md:items-end md:justify-between md:text-left'}`}>
       <Reveal className={align === 'center' ? 'max-w-4xl' : 'max-w-3xl'}>
         <p className={`eyebrow ${dark ? 'text-cotto-soft' : 'text-cotto'}`}>{eyebrow}</p>
         <h2 className={`h2 mt-4 ${dark ? 'text-stone' : 'text-ink'}`}>{title}</h2>
